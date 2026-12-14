@@ -45,12 +45,7 @@ The latitude/longitude boundaries in `script.js` are starter estimates based on 
 
 ## Publish with GitHub Pages
 
-1. Create a GitHub repository.
-2. Upload `index.html`, `style.css`, `script.js`, and `README.md` to the repository root.
-3. Open **Settings → Pages**.
-4. Choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
-5. Ensure the API key's website restrictions allow your GitHub Pages domain.
-6. Open the published URL in Chrome and test all five questions.
+https://avari77343.github.io/comp484-project4/
 
 ## Requirement checklist
 - [x] Five locations (four chosen and one assigned)
