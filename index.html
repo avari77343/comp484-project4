@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A five-question interactive CSUN campus map quiz.">
+  <title>Matador Map Challenge | CSUN</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <div class="brand-mark" aria-hidden="true">CSUN</div>
+      <div>
+        <p class="eyebrow">CALIFORNIA STATE UNIVERSITY, NORTHRIDGE</p>
+        <h1>Matador Map Challenge</h1>
+        <p class="subtitle">How well do you know the CSUN campus?</p>
+      </div>
+    </header>
+
+    <section class="game-layout" aria-label="Campus map quiz">
+      <aside class="quiz-panel">
+        <div class="panel-topline">
+          <span class="section-label">CAMPUS CHALLENGE</span>
+          <span class="question-count" id="question-count">Question 1 of 5</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <p class="instruction">Double-click the map where you think this location is:</p>
+        <div class="question-card">
+          <span class="pin-icon" aria-hidden="true">⌖</span>
+          <h2 id="question-name">Ready to explore?</h2>
+          <p id="question-hint" class="question-hint">Press Start quiz when you're ready.</p>
+        </div>
+        <div id="feedback" class="feedback" role="status" aria-live="polite">Get ready to explore campus!</div>
+        <div class="stats-grid">
+          <div class="stat"><span class="stat-label">CORRECT</span><strong id="correct-count">0</strong></div>
+          <div class="stat"><span class="stat-label">INCORRECT</span><strong id="incorrect-count">0</strong></div>
+          <div class="stat"><span class="stat-label">TIME</span><strong id="timer">00:00</strong></div>
+        </div>
+        <div class="legend">
+          <span><i class="legend-swatch green"></i> Correct location</span>
+          <span><i class="legend-swatch red"></i> Incorrect location</span>
+        </div>
+        <button id="start-button" class="primary-button" type="button">Start quiz</button>
+        <button id="next-button" class="secondary-button" type="button" hidden>Next location</button>
+        <button id="restart-button" class="text-button" type="button" hidden>Play again</button>
+        <p class="map-note">Map movement and zoom are disabled. Double-click to submit your guess.</p>
+      </aside>
+
+      <section class="map-panel" aria-label="Interactive CSUN campus map">
+        <div class="map-heading">
+          <div><span class="section-label">YOUR PLAYING FIELD</span><h2>CSUN Campus</h2></div>
+          <span class="north-indicator" aria-label="North">N ↑</span>
+        </div>
+        <div id="map" role="application" aria-label="Google map of California State University Northridge"></div>
+        <div id="map-error" class="map-error" hidden>
+          <strong>Google Maps couldn't load.</strong>
+          <span>Check your API key and make sure the Maps JavaScript API is enabled.</span>
+        </div>
+        <p class="map-caption">18111 Nordhoff Street · Northridge, CA 91330</p>
+      </section>
+    </section>
+    <footer class="footer"><span>MATADOR MAP CHALLENGE</span><span>COMP 484 · PROJECT 4</span></footer>
+  </main>
+
+  <section id="results-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="results-title" hidden>
+    <div class="modal-card">
+      <div class="result-emblem" aria-hidden="true">★</div>
+      <p class="eyebrow">CHALLENGE COMPLETE</p>
+      <h2 id="results-title">Your campus score</h2>
+      <p class="final-score" id="final-score">0 / 5</p>
+      <p id="final-message" class="final-message"></p>
+      <div class="result-stats">
+        <div><span>Correct</span><strong id="final-correct">0</strong></div>
+        <div><span>Incorrect</span><strong id="final-incorrect">0</strong></div>
+        <div><span>Time</span><strong id="final-time">00:00</strong></div>
+      </div>
+      <p class="best-score" id="best-score">Best score: —</p>
+      <button id="modal-restart" class="primary-button" type="button">Try again</button>
+    </div>
+  </section>
+
+  <!-- Replace YOUR_GOOGLE_MAPS_DEMO_KEY with your own key. -->
+  <script async defer src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_DEMO_KEY&callback=initMap&v=weekly"></script>
+</body>
+</html>
